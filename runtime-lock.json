@@ -1,0 +1,9 @@
+{
+  "version": "0.82.0",
+  "source_commit": "f1e0a7ac2cf44709a2982c07b5ca1273e0d5a9ba",
+  "url": "https://github.com/nolabs-ai/nono/releases/download/v0.82.0/nono-v0.82.0-x86_64-unknown-linux-musl.tar.gz",
+  "archive_sha256": "2d81384d9025c7ff9c9e29b8f5e83d39cc6739ba37ba8a0c50fe50ceea4653de",
+  "binary_sha256": "60f5c8240da81b5b8b5cc440d8f010f8a7e862265a3251bbe65edc9297474909",
+  "member": "nono",
+  "platform": "linux-amd64"
+}
