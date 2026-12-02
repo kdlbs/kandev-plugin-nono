@@ -33,6 +33,9 @@ func (*nonoPlugin) NormalizeSandboxApproval(ctx context.Context, req *pluginsdk.
 	if err != nil {
 		return nil, err
 	}
+	if req.ServiceBindingV2 != nil {
+		return normalizeNetworkApproval(reply, req)
+	}
 	var event approvalEvent
 	if req.Policy == nil || len(req.VerifiedEvent) > 64<<10 || decodeStrictJSON(req.VerifiedEvent, &event) != nil || event.Backend != "kandev" || !validCapabilityRequest(event.Request) {
 		return nil, status.Error(codes.InvalidArgument, "invalid sandbox approval event")
