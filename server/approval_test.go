@@ -24,6 +24,25 @@ func TestApprovalPreservesRuntimeIdentityAndExactOperation(t *testing.T) {
 	require.ElementsMatch(t, []string{"deny", "allow_once"}, response.Operation.SupportedDecisions)
 }
 
+func TestTypedFilesystemApprovalPreservesTheRequestingChild(t *testing.T) {
+	request := compileRequest(t)
+	request.Context.ProtocolMajor = 2
+	request.Policy.Grants = nil
+	request.Policy.PolicyV2 = &pluginsdk.SandboxPolicyV2{SchemaVersion: 2}
+	response, err := (&nonoPlugin{}).NormalizeSandboxApproval(t.Context(), &pluginsdk.NormalizeSandboxApprovalRequest{
+		Context: request.Context, Policy: request.Policy, VerifiedEvent: []byte(fileApproval),
+	})
+	require.NoError(t, err)
+	require.Nil(t, response.Operation)
+	approval := response.GetApprovalV2()
+	require.NotNil(t, approval)
+	require.Equal(t, "request-1", approval.RequestId)
+	require.Equal(t, int64(4242), approval.Actor.GetChildProcess().GetPid())
+	require.Equal(t, "session-1", approval.Actor.GetChildProcess().GetProviderSessionId())
+	require.Equal(t, "read", approval.Operation.GetFilesystem().GetAccess())
+	require.Equal(t, "/workspace/outside.txt", approval.Operation.GetFilesystem().GetPath())
+}
+
 func TestDescriptionDefinesVerifiedDecisionWire(t *testing.T) {
 	req := compileRequest(t)
 	response, err := (&nonoPlugin{}).DescribeSandboxProvider(context.Background(), &pluginsdk.DescribeSandboxProviderRequest{Context: req.Context, Runtime: req.Runtime})

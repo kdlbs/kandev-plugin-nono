@@ -44,11 +44,29 @@ func (*nonoPlugin) NormalizeSandboxApproval(ctx context.Context, req *pluginsdk.
 	if event.Request.Access != "Read" {
 		access = "write"
 	}
+	decisions := []string{pluginsdk.SandboxDecisionDeny, pluginsdk.SandboxDecisionAllowOnce}
+	if typed := req.Policy.GetPolicyV2(); typed != nil {
+		if reply.SchemaVersion != 2 || typed.SchemaVersion != 2 || req.Policy.GetGrants() != nil {
+			return nil, status.Error(codes.InvalidArgument, "invalid sandbox filesystem approval schema")
+		}
+		return &pluginsdk.NormalizeSandboxApprovalResponse{Context: reply, ApprovalV2: typedFilesystemApproval(event.Request, access, decisions)}, nil
+	}
 	return &pluginsdk.NormalizeSandboxApprovalResponse{Context: reply, Operation: &pluginsdk.SandboxApprovalOperation{
 		RequestId: event.Request.RequestID, ProviderSessionId: event.Request.SessionID, ChildPid: event.Request.ChildPID,
 		Kind: pluginsdk.SandboxOperationFilesystem, Target: event.Request.Path, Access: access,
-		SupportedDecisions: []string{pluginsdk.SandboxDecisionDeny, pluginsdk.SandboxDecisionAllowOnce},
+		SupportedDecisions: decisions,
 	}}, nil
+}
+
+func typedFilesystemApproval(request capabilityRequest, access string, decisions []string) *pluginsdk.SandboxApprovalV2 {
+	file := &pluginsdk.SandboxFilesystemOperationV2{Path: request.Path, Access: access}
+	child := &pluginsdk.SandboxChildActorV2{Pid: request.ChildPID, ProviderSessionId: request.SessionID}
+	return &pluginsdk.SandboxApprovalV2{
+		RequestId:          request.RequestID,
+		Operation:          &pluginsdk.SandboxOperationV2{Value: &pluginsdk.SandboxOperationV2_Filesystem{Filesystem: file}},
+		Actor:              &pluginsdk.SandboxApprovalActorV2{Value: &pluginsdk.SandboxApprovalActorV2_ChildProcess{ChildProcess: child}},
+		SupportedDecisions: decisions,
+	}
 }
 
 func validCapabilityRequest(req capabilityRequest) bool {
