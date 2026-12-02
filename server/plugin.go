@@ -11,8 +11,8 @@ import (
 
 const (
 	providerVersion  = "0.1.0"
-	runtimeVersion   = "0.81.0"
-	runtimeDigest    = "2d3c29641c87921f7cd469387e4838b1676d54edb7291aebda7a780787d7c1b2"
+	runtimeVersion   = "0.82.0"
+	runtimeDigest    = "60f5c8240da81b5b8b5cc440d8f010f8a7e862265a3251bbe65edc9297474909"
 	approvalEndpoint = "sandbox.approval.endpoint"
 )
 

@@ -15,7 +15,7 @@ func requestContext() *pluginsdk.SandboxRequestContext {
 }
 func compileRequest(t *testing.T) *pluginsdk.CompileSandboxPolicyRequest {
 	t.Helper()
-	return &pluginsdk.CompileSandboxPolicyRequest{Context: requestContext(), Runtime: &pluginsdk.SandboxRuntimeFacts{Os: "linux", Architecture: "amd64", Transport: "local", RuntimeVersion: "0.81.0", RuntimeDigest: "2d3c29641c87921f7cd469387e4838b1676d54edb7291aebda7a780787d7c1b2"}, Policy: &pluginsdk.SandboxPolicySnapshot{PolicyId: "policy", Revision: 1, Digest: "policy-digest", CeilingDigest: "ceiling", Grants: &pluginsdk.SandboxGrants{Filesystem: []*pluginsdk.SandboxFilesystemGrant{{Path: t.TempDir(), Writable: true}}}}}
+	return &pluginsdk.CompileSandboxPolicyRequest{Context: requestContext(), Runtime: &pluginsdk.SandboxRuntimeFacts{Os: "linux", Architecture: "amd64", Transport: "local", RuntimeVersion: "0.82.0", RuntimeDigest: "60f5c8240da81b5b8b5cc440d8f010f8a7e862265a3251bbe65edc9297474909"}, Policy: &pluginsdk.SandboxPolicySnapshot{PolicyId: "policy", Revision: 1, Digest: "policy-digest", CeilingDigest: "ceiling", Grants: &pluginsdk.SandboxGrants{Filesystem: []*pluginsdk.SandboxFilesystemGrant{{Path: t.TempDir(), Writable: true}}}}}
 }
 
 func TestDescribePinsPackagedLinuxRuntime(t *testing.T) {
@@ -23,9 +23,9 @@ func TestDescribePinsPackagedLinuxRuntime(t *testing.T) {
 	req := compileRequest(t)
 	result, err := p.DescribeSandboxProvider(context.Background(), &pluginsdk.DescribeSandboxProviderRequest{Context: req.Context, Runtime: req.Runtime})
 	require.NoError(t, err)
-	require.Equal(t, "0.81.0", result.Description.RuntimeVersion)
+	require.Equal(t, "0.82.0", result.Description.RuntimeVersion)
 	require.Equal(t, "runtime/nono-linux-amd64", result.Description.RuntimeArtifact.RelativePath)
-	require.Equal(t, "2d3c29641c87921f7cd469387e4838b1676d54edb7291aebda7a780787d7c1b2", result.Description.RuntimeArtifact.Sha256)
+	require.Equal(t, "60f5c8240da81b5b8b5cc440d8f010f8a7e862265a3251bbe65edc9297474909", result.Description.RuntimeArtifact.Sha256)
 	require.Equal(t, "operation", result.Context.OperationId)
 	require.Equal(t, []string{"filesystem"}, result.Description.ReportClasses)
 }
