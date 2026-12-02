@@ -52,7 +52,7 @@ func (*nonoPlugin) DescribeSandboxProvider(ctx context.Context, req *pluginsdk.D
 		ApprovalWire:        &pluginsdk.SandboxApprovalWire{ContentType: "application/json", AllowOnceBodyUtf8: `{"decision":"granted"}`, DenyBodyUtf8: `{"decision":"denied"}`, TimeoutBodyUtf8: `{"decision":"timeout"}`},
 		RuntimeArtifact:     &pluginsdk.SandboxRuntimeArtifact{RelativePath: "runtime/nono-linux-amd64", Sha256: runtimeDigest},
 		SupportedTransports: []string{"local", "worktree"},
-		SupportedFeatures:   []string{"filesystem", "network_proxy", "approval_webhook"},
+		SupportedFeatures:   []string{"filesystem", "network_proxy", "approval_webhook", "approval_unix_socket.v1"},
 		ReportClasses:       []string{"filesystem"},
 		Limitations:         []string{"Linux amd64 only. Process ownership and launch checks do not attest current kernel confinement.", "Network grants authorize destination TCP connections through the proxy.", "Audit reports cover filesystem capability decisions only. Other denials are not recorded."},
 	}}

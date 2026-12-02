@@ -28,6 +28,7 @@ func TestDescribePinsPackagedLinuxRuntime(t *testing.T) {
 	require.Equal(t, "60f5c8240da81b5b8b5cc440d8f010f8a7e862265a3251bbe65edc9297474909", result.Description.RuntimeArtifact.Sha256)
 	require.Equal(t, "operation", result.Context.OperationId)
 	require.Equal(t, []string{"filesystem"}, result.Description.ReportClasses)
+	require.Contains(t, result.Description.SupportedFeatures, "approval_unix_socket.v1")
 }
 
 func TestCompileRemovesImplicitGrantsAndBlocksNetwork(t *testing.T) {
